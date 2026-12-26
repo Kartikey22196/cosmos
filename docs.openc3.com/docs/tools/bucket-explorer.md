@@ -21,7 +21,7 @@ Using bucket storage allows COSMOS to directly serve the tools as a static websi
 
 ### Upload
 
-Click the Upload icon to bring up a file browser to select a file to upload into the current bucket and path. Note that in [COSMOS Enterprise](https://openc3.com/cosmos-enterprise) you can only upload files to the config/DEFAULT/targets_modified folder or to user-defined buckets (any bucket other than config, logs and tools) unless you're an Admin.
+Click the Upload icon to bring up a file browser to select a file to upload into the current bucket and path. In [COSMOS Enterprise](https://openc3.com/cosmos-enterprise) the path decides which permissions you need, see [Upload and Delete Permissions](#upload-and-delete-permissions).
 
 ### Download
 
@@ -37,4 +37,18 @@ File selections are automatically cleared when navigating to a different folder,
 
 ### Delete
 
-Click the Trash icon to delete an individual file. Note that in [COSMOS Enterprise](https://openc3.com/cosmos-enterprise) you can only delete files in the config/DEFAULT/targets_modified folder or in user-defined buckets unless you're an Admin.
+Click the Trash icon to delete an individual file. In [COSMOS Enterprise](https://openc3.com/cosmos-enterprise) deleting a file needs the same permissions as uploading it, see [Upload and Delete Permissions](#upload-and-delete-permissions).
+
+### Upload and Delete Permissions
+
+In [COSMOS Enterprise](https://openc3.com/cosmos-enterprise) every upload and delete requires the `system_set` permission. Some paths require more. `system_set` and `admin` are checked in the scope you have selected in COSMOS. For the `config` and `logs` buckets, access to the path is also checked in the scope the path belongs to, shown as `<SCOPE>`, and so is `script_edit`.
+
+| Path                                                                                                              | Permissions                                                      |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| User-defined buckets (any bucket other than `config`, `logs` and `tools`)                                         | `system_set`                                                     |
+| `config/<SCOPE>/tmp/`                                                                                             | `system_set`                                                     |
+| `config/<SCOPE>/targets_modified/<TARGET>/`                                                                       | `system_set`, `script_edit` or `admin`, and `tlm` for the target |
+| `config/<SCOPE>/targets_modified/<TARGET>/cmd_tlm/` and `config/<SCOPE>/targets_modified/<TARGET>/tables/config/` | `system_set` and `admin`                                         |
+| Everything else in the `config`, `logs` and `tools` buckets, and deleting from volumes                            | `system_set` and `admin`                                         |
+
+Files under `targets_modified` require `script_edit` or `admin` because Script Runner can load them. The `cmd_tlm` and `tables/config` folders require `admin` because COSMOS evaluates conversions in those files as code. See [Roles and Permissions](../guides/roles-permissions.md) for the roles that include each permission.

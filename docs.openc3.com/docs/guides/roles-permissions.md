@@ -131,7 +131,11 @@ The **Runner** role allows users to execute commands and scripts but cannot crea
 ### System Permissions
 
 - **system** - View system information and status
-- **system_set** - Modify system settings and configurations
+- **system_set** - Modify system settings and configurations:
+  - Save and delete tool configurations
+  - Save and delete dashboards
+  - Connect and disconnect interfaces and routers, start and stop their raw logging, send them commands, and map, unmap, enable or disable their targets
+  - Upload and delete files in Bucket Explorer. Some paths require more, see [Upload and Delete Permissions](../tools/bucket-explorer.md#upload-and-delete-permissions)
 
 ### Telemetry Permissions
 
@@ -147,7 +151,7 @@ The **Runner** role allows users to execute commands and scripts but cannot crea
 ### Script Permissions
 
 - **script_view** - View script contents
-- **script_edit** - Create, edit, and delete scripts and other target files, including saving, generating, and deleting tables in Table Manager
+- **script_edit** - Create, edit, and delete scripts and other target files, including telemetry screens and saving, generating, and deleting tables in Table Manager
 - **script_run** - Execute scripts
 - **script_approver** - Allow a script's state to be changed to or from `approved` when [Script Lifecycle](/docs/tools/script-runner#script-lifecycle) is enabled. All lifecycle changes also require **script_edit**.
 
